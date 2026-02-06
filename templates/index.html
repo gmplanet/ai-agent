@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Агент - Веб Интерфейс</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🤖 AI Агент</h1>
+            <p>Умный помощник с доступом к интернету</p>
+        </header>
+
+        <div class="controls">
+            <button id="modelBtn" class="btn btn-info">🤖 Сменить модель</button>
+            <button id="configBtn" class="btn btn-secondary">⚙️ Настройки API</button>
+            <button id="clearBtn" class="btn btn-warning">🗑️ Очистить историю</button>
+        </div>
+
+        <div id="modelPanel" class="model-panel hidden">
+            <h3>Выбор модели</h3>
+            <div id="modelList" class="model-list">
+                <!-- Модели загружаются динамически -->
+            </div>
+            <button id="closeModelBtn" class="btn btn-secondary">✕ Закрыть</button>
+        </div>
+
+        <div id="configPanel" class="config-panel hidden">
+            <h3>Настройки API</h3>
+            <div class="form-group">
+                <label for="openrouterKey">OpenRouter API Key:</label>
+                <input type="password" id="openrouterKey" placeholder="sk-or-...">
+            </div>
+            <div class="form-group">
+                <label for="tavilyKey">Tavily API Key:</label>
+                <input type="password" id="tavilyKey" placeholder="tvly-...">
+            </div>
+            <button id="saveConfigBtn" class="btn btn-primary">💾 Сохранить</button>
+            <button id="closeConfigBtn" class="btn btn-secondary">✕ Закрыть</button>
+        </div>
+
+        <div id="chatContainer" class="chat-container">
+            <div id="currentModel" class="current-model">
+                <span id="modelName">Загрузка...</span>
+            </div>
+            <div id="messages" class="messages">
+                <div class="message assistant">
+                    <div class="message-content">
+                        Привет! Я AI агент с доступом к интернету. Задавайте мне любые вопросы! 
+                        Используйте чекбокс "Искать в интернете" для получения актуальной информации.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="input-area">
+            <div class="search-toggle">
+                <label>
+                    <input type="checkbox" id="useSearch">
+                    <span>🔍 Искать в интернете</span>
+                </label>
+            </div>
+            <div class="input-group">
+                <textarea 
+                    id="messageInput" 
+                    placeholder="Введите ваше сообщение..." 
+                    rows="3"
+                ></textarea>
+                <button id="sendBtn" class="btn btn-primary">
+                    <span id="sendBtnText">Отправить</span>
+                    <span id="sendBtnLoader" class="loader hidden">⏳</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
